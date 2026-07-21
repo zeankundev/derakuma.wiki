@@ -10,6 +10,11 @@ This page will contain the interfaces, functions, or other useful programatic ut
 - `PU`: Pen up. Stops drawing temporarily until the next `PD`
 - `MP`: Move pen. Moves the pen to the next location. This must be done after a `PD` command has been invoked.
 
+### Object contents
+- `command: 'PD' | 'PU' | 'MP'`: Defines all of the commands.
+- `x: number`: Defines the absolute x coordinate of the specified vector, from 0 to 9 to the right.
+- `y: number`: Defines the absolute y coordinate of the specified vector, from 0 to 9 upwards.
+
 ## `FontLoadMethod`
 Defines the loading method of `.bene` font files.
 - `FontLoadMethod.FETCH`: Requests Derakuma to load `.bene` via a web request. If this is used, **Derakuma must be wrapped under an `async` function.**
