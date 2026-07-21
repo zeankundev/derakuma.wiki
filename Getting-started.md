@@ -85,4 +85,29 @@ let myFont; // Have a reference ready
 ```
 
 # Using the provided `PenCommand[]` to draw your glyphs
-You can use a variety of methods to draw the glyphs and you only need to pick only one that suits for your application. However, in this example, we will keep it simple and use `Canvas2D` for now, although you can use other rendering methods (e.g. WebGL, WebGPU) but consider this as a starting point.
+You can use a variety of methods to draw the glyphs and you only need to pick only one that suits for your application. However, in this example, we will keep it simple and use `Canvas2D` as well as the web sample code for now, although you can use other rendering methods (e.g. WebGL, WebGPU) but consider this as a starting point.
+
+After you have grabbed your glyphs, you should only adhere to one `PenCommand` object one at a time. You can do this via commands and XY coordinate pairs. To do that, you can use a `for` loop and implement the commands to what Derakuma gave you. The following are:
+- `PD`: pen down (start drawing on point)
+- `MP`: move pen (drag the pen while the pen is down)
+- `PU`: pen up (finish drawing for the moment)
+
+An example to properly draw, assuming Canvas2D is used, is:
+```js
+for (const command of letterA) {
+  if (command.command == 'PD') ctx.moveTo(command.x, -command.y);
+  else if (command.command == 'MP') ctx.lineTo(command.x, -command,y);
+  // You do not need to add PU, PU is just a dummy marker to stop drawing
+}
+```
+
+Normal math operation for offsetting can be done but must be done by yourself. Please note that you must make y a minus, as FontoBene defines its glyph from right-up. This is only an implementation on how it should be done, and may differ from your intended purpose.
+
+```
+for (const cmd of charObj.commands) {
+  const drawX = initialX + cmd.x * scale;
+  const drawY = initialY - cmd.y * scale;
+  if (cmd.command === "PD") ctx.moveTo(drawX, drawY);
+  else if (cmd.command === "MP") ctx.lineTo(drawX, drawY);
+}
+```
