@@ -1,3 +1,5 @@
+**WARNING: These docs are now deprecated. They are now migrated into the [new docs](https://derakuma.zeankun.dev/docs)**
+
 Welcome to the Derakuma wiki and documentation page! Derakuma is a parsing library specifically designed for [Fontobene](https://github.com/fontobene), both for the web, Node.js, or Bun. Imagine Derakuma as the HarfBuzz of vector stroke fonts.
 
 **Please note: Derakuma is not a font renderer! You must do the rendering part yourself (which is suprisingly easy).** Derakuma only provides the exact drawing commands to be used.
