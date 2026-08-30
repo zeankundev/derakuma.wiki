@@ -1,3 +1,5 @@
+**WARNING: These docs are now deprecated. They are now migrated into the [new docs](https://derakuma.zeankun.dev/docs)**
+
 This page will contain the interfaces, functions, or other useful programatic utilities that you can use within Derakuma.
 
 # Types and interfaces
