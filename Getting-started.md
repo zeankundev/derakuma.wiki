@@ -1,3 +1,5 @@
+**WARNING: These docs are now deprecated. They are now migrated into the [new docs](https://derakuma.zeankun.dev/docs)**
+
 Integrating Derakuma is easy on your Javascript/Typescript web app (frameworks like React, Vue, etc, can be used but not entirely necessary), or on your Node.js/Bun app.
 
 **This guide may be only for novices looking on how to integrate. For detailed parts, refer to other sections in this wiki.**
